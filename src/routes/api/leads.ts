@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { getDatabase } from '../../db/index.js';
 import { leads } from '../../db/schema.js';
+import { requireAdminToken } from '../../middleware/admin-auth.js';
 
 interface LeadBody {
   name: string;
@@ -84,26 +85,29 @@ export async function leadsRoutes(app: FastifyInstance) {
   );
 
   // Get all leads (for admin/internal use)
-  app.get('/leads', async (_request: FastifyRequest, reply: FastifyReply) => {
-    try {
-      const db = getDatabase();
-      const allLeads = await db.select().from(leads);
-      
-      return reply.send({
-        success: true,
-        data: allLeads,
-      });
-    } catch (error) {
-      app.log.error({ 
-        error,
-        errorMessage: error instanceof Error ? error.message : String(error),
-        errorStack: error instanceof Error ? error.stack : undefined
-      }, 'Error fetching leads');
-      return reply.status(500).send({
-        error: 'Failed to fetch leads',
-        details: process.env.NODE_ENV === 'development' ? (error instanceof Error ? error.message : String(error)) : undefined
-      });
-    }
-  });
-}
+  app.get(
+    '/leads',
+    { preHandler: requireAdminToken },
+    async (_request: FastifyRequest, reply: FastifyReply) => {
+      try {
+        const db = getDatabase();
+        const allLeads = await db.select().from(leads);
 
+        return reply.send({
+          success: true,
+          data: allLeads,
+        });
+      } catch (error) {
+        app.log.error({
+          error,
+          errorMessage: error instanceof Error ? error.message : String(error),
+          errorStack: error instanceof Error ? error.stack : undefined
+        }, 'Error fetching leads');
+        return reply.status(500).send({
+          error: 'Failed to fetch leads',
+          details: process.env.NODE_ENV === 'development' ? (error instanceof Error ? error.message : String(error)) : undefined
+        });
+      }
+    }
+  );
+}
