@@ -22,5 +22,7 @@ export const config = {
     adminEmail: env.ADMIN_EMAIL,
     referralNotificationEnabled: env.REFERRAL_NOTIFICATION_ENABLED,
   },
+  admin: {
+    apiToken: env.ADMIN_API_TOKEN,
+  },
 } as const;
-

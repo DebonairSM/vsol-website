@@ -1,6 +1,7 @@
 import type { FastifyInstance, FastifyRequest, FastifyReply } from 'fastify';
 import { getDatabase } from '../../db/index.js';
 import { referrals } from '../../db/schema.js';
+import { requireAdminToken } from '../../middleware/admin-auth.js';
 import { sendReferralNotification } from '../../services/email.js';
 
 interface ReferralBody {
@@ -160,27 +161,30 @@ export async function referralsRoutes(app: FastifyInstance) {
   );
 
   // Get all referrals (for admin/internal use)
-  app.get('/referrals', async (_request: FastifyRequest, reply: FastifyReply) => {
-    try {
-      const db = getDatabase();
-      const allReferrals = await db.select().from(referrals);
+  app.get(
+    '/referrals',
+    { preHandler: requireAdminToken },
+    async (_request: FastifyRequest, reply: FastifyReply) => {
+      try {
+        const db = getDatabase();
+        const allReferrals = await db.select().from(referrals);
 
-      return reply.send({
-        success: true,
-        data: allReferrals,
-      });
-    } catch (error) {
-      app.log.error({
-        error,
-        errorMessage: error instanceof Error ? error.message : String(error),
-        errorStack: error instanceof Error ? error.stack : undefined,
-      }, 'Error fetching referrals');
-      
-      return reply.status(500).send({
-        success: false,
-        error: 'Failed to fetch referrals',
-      });
+        return reply.send({
+          success: true,
+          data: allReferrals,
+        });
+      } catch (error) {
+        app.log.error({
+          error,
+          errorMessage: error instanceof Error ? error.message : String(error),
+          errorStack: error instanceof Error ? error.stack : undefined,
+        }, 'Error fetching referrals');
+
+        return reply.status(500).send({
+          success: false,
+          error: 'Failed to fetch referrals',
+        });
+      }
     }
-  });
+  );
 }
-

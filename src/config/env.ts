@@ -8,6 +8,7 @@ const envSchema = z.object({
   LOG_LEVEL: z.enum(['fatal', 'error', 'warn', 'info', 'debug', 'trace']).default('info'),
   SENDGRID_API_KEY: z.string().optional(),
   ADMIN_EMAIL: z.string().email().default('rommel@vsol.software'),
+  ADMIN_API_TOKEN: z.string().min(32).optional(),
   REFERRAL_NOTIFICATION_ENABLED: z.coerce.boolean().default(true),
 });
 
@@ -23,4 +24,3 @@ export function validateEnv(): Env {
 
   return parsed.data;
 }
-
