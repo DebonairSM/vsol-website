@@ -2,9 +2,13 @@ import contentData from '../data/content.json';
 
 export interface ContentData {
   hero: {
+    eyebrow: string;
     title: string;
     subtitle: string;
     description: string;
+    outcomes: string[];
+    primaryCta: string;
+    secondaryCta: string;
   };
   services: {
     title: string;
@@ -69,14 +73,47 @@ export async function loadContent() {
 }
 
 function loadHero(hero: ContentData['hero']) {
+  const eyebrowElement = document.getElementById('hero-eyebrow');
+  if (eyebrowElement) {
+    eyebrowElement.textContent = hero.eyebrow;
+  }
+
+  const titleElement = document.getElementById('hero-title');
+  if (titleElement) {
+    titleElement.textContent = hero.title;
+  }
+
   const descElement = document.getElementById('hero-description');
   if (descElement) {
-    // Replace "software planning and execution" with styled version
+    // Highlight "AI-enabled human-reviewed workflows" with the signature styled treatment
     const styledDescription = hero.description.replace(
-      /software planning and execution/gi,
-      '<span class="software-phrase"><span class="software-word">software</span> <span class="planning-execution">planning and execution</span></span>'
+      /AI-enabled human-reviewed workflows/gi,
+      '<span class="software-phrase"><span class="software-word">AI-enabled</span> <span class="planning-execution">human-reviewed workflows</span></span>'
     );
     descElement.innerHTML = styledDescription;
+  }
+
+  const outcomesElement = document.getElementById('hero-outcomes');
+  if (outcomesElement) {
+    outcomesElement.innerHTML = hero.outcomes
+      .map(
+        (outcome) => `
+        <li class="flex items-start gap-3">
+          <span class="material-icons text-accent-400 flex-shrink-0" style="font-size: 22px;">check_circle</span>
+          <span class="text-base leading-snug">${outcome}</span>
+        </li>`
+      )
+      .join('');
+  }
+
+  const primaryCtaElement = document.getElementById('hero-primary-cta-label');
+  if (primaryCtaElement) {
+    primaryCtaElement.textContent = hero.primaryCta;
+  }
+
+  const secondaryCtaElement = document.getElementById('hero-secondary-cta-label');
+  if (secondaryCtaElement) {
+    secondaryCtaElement.textContent = hero.secondaryCta;
   }
 }
 

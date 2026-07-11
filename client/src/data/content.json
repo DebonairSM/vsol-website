@@ -1,8 +1,16 @@
 {
   "hero": {
-    "title": "Unleash the Value",
+    "eyebrow": "Nearshore Software Teams for North American Businesses",
+    "title": "Senior Nearshore Engineers. AI-Enabled Delivery.",
     "subtitle": "Software Consultancy",
-    "description": "We redefine software planning and execution, delivering exceptional value to North American companies. Slash costs by 65% without compromising quality. Boost productivity by 35% with our strategic approach. Explore our case study on \"Nearshoring: VSol and Your Path to Results in 3 Simple Steps.\" Inquire now for details!"
+    "description": "We embed senior nearshore engineers backed by AI-enabled human-reviewed workflows to help North American companies modernize and ship software faster.",
+    "outcomes": [
+      "Senior engineers onboard in weeks, not months",
+      "Nearshore rates cut delivery cost without offshoring quality",
+      "AI-assisted workflows, always under senior human review"
+    ],
+    "primaryCta": "Schedule a Consultation",
+    "secondaryCta": "See Our Services"
   },
   "services": {
     "title": "We Are VSol",
