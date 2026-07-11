@@ -22,7 +22,7 @@ export function initNavigation() {
 }
 
 function initActiveNavTracking() {
-  const sections = ['hero', 'services', 'proof', 'career', 'events', 'contacts'];
+  const sections = ['hero', 'services', 'engagement', 'proof', 'career', 'events', 'contacts'];
   const navLinks = document.querySelectorAll('#nav-menu a, #mobile-nav a');
 
   // Set up scroll observer

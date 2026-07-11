@@ -19,6 +19,19 @@ export interface ContentData {
       description: string;
     }>;
   };
+  engagement: {
+    title: string;
+    subtitle: string;
+    options: Array<{
+      title: string;
+      tagline: string;
+      description: string;
+      ctaLabel: string;
+      ctaType: 'modal' | 'link';
+      href?: string;
+      analyticsOffer?: string;
+    }>;
+  };
   proof: {
     title: string;
     subtitle: string;
@@ -80,6 +93,9 @@ export async function loadContent() {
 
   // Load services content
   loadServices(content.services);
+
+  // Load engagement options content
+  loadEngagement(content.engagement);
 
   // Load proof content
   loadProof(content.proof);
@@ -200,6 +216,50 @@ function loadServices(services: ContentData['services']) {
           </div>
         `
           )
+          .join('')}
+      </div>
+    </div>
+  `;
+
+  section.innerHTML = html;
+}
+
+function loadEngagement(engagement: ContentData['engagement']) {
+  const section = document.getElementById('engagement');
+  if (!section) return;
+
+  const html = `
+    <div class="max-w-6xl mx-auto">
+      <div class="flex mb-12">
+        <div class="w-2 bg-accent-500 mr-6 flex-shrink-0"></div>
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-black mb-4 uppercase">${engagement.title}</h2>
+          <p class="text-xl text-gray-700">${engagement.subtitle}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        ${engagement.options
+          .map((option) => {
+            const cta =
+              option.ctaType === 'modal'
+                ? `<button id="open-booking-modal" class="inline-flex items-center gap-2 bg-accent-500 text-white px-6 py-3 rounded-lg hover:bg-accent-600 transition-colors font-semibold cursor-pointer w-full justify-center" data-analytics-event="consultation_cta_click" data-analytics-offer="staff_augmentation" data-analytics-source="ways_we_help">
+                    <span class="material-icons">calendar_month</span>
+                    ${option.ctaLabel}
+                  </button>`
+                : `<a href="${option.href}" class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-cyan-600 text-white px-6 py-3 rounded-lg hover:from-purple-700 hover:to-cyan-700 transition-all duration-300 font-semibold shadow-md hover:shadow-lg w-full justify-center" data-analytics-event="${option.analyticsOffer}_cta_click" data-analytics-offer="${option.analyticsOffer}" data-analytics-source="ways_we_help">
+                    ${option.ctaLabel}
+                  </a>`;
+
+            return `
+          <div class="card flex flex-col">
+            <span class="inline-block self-start text-xs font-bold uppercase tracking-wide text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-4">${option.tagline}</span>
+            <h3 class="text-2xl font-bold mb-3 text-primary-600">${option.title}</h3>
+            <p class="text-gray-700 mb-6 flex-grow">${option.description}</p>
+            ${cta}
+          </div>
+        `;
+          })
           .join('')}
       </div>
     </div>

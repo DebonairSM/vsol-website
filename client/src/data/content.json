@@ -35,6 +35,37 @@
       }
     ]
   },
+  "engagement": {
+    "title": "Ways We Help",
+    "subtitle": "Three ways to work with VSol, depending on what you need built",
+    "options": [
+      {
+        "title": "Staff Augmentation",
+        "tagline": "Embedded Nearshore Engineers",
+        "description": "Add senior Node.js, TypeScript, or .NET engineers to your existing team, managed by you, at nearshore rates.",
+        "ctaLabel": "Schedule a Consultation",
+        "ctaType": "modal"
+      },
+      {
+        "title": "Sunny CoWork",
+        "tagline": "Agentic AI Coworking",
+        "description": "Bring a workflow or product idea. Sunny CoWork, VSol's agentic AI product powered by Codex or Claude, turns it into prototypes and working software with human oversight.",
+        "ctaLabel": "Explore Sunny CoWork",
+        "ctaType": "link",
+        "href": "/agentic.html",
+        "analyticsOffer": "sunny_cowork"
+      },
+      {
+        "title": "The Exit Plan",
+        "tagline": "Workflow & Spreadsheet Automation",
+        "description": "You built your business in spreadsheets. The Exit Plan, VSol's workflow automation offering, turns them into intelligent, automated systems.",
+        "ctaLabel": "See The Exit Plan",
+        "ctaType": "link",
+        "href": "/spreadsheet-automation.html",
+        "analyticsOffer": "exit_plan"
+      }
+    ]
+  },
   "proof": {
     "title": "Proof, Not Promises",
     "subtitle": "How nearshore teams and AI-enabled workflows show up in real engagements",

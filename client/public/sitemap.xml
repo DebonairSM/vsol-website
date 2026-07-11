@@ -5,7 +5,7 @@
   <!-- Home Page -->
   <url>
     <loc>https://vsol.software/</loc>
-    <lastmod>2025-11-05</lastmod>
+    <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
@@ -17,7 +17,7 @@
   <!-- Agentic AI Page -->
   <url>
     <loc>https://vsol.software/agentic.html</loc>
-    <lastmod>2025-11-05</lastmod>
+    <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -29,7 +29,7 @@
   <!-- Sunny Page -->
   <url>
     <loc>https://vsol.software/sunny.html</loc>
-    <lastmod>2025-11-12</lastmod>
+    <lastmod>2026-07-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
@@ -37,7 +37,7 @@
   <!-- Spreadsheet Automation Page -->
   <url>
     <loc>https://vsol.software/spreadsheet-automation.html</loc>
-    <lastmod>2025-11-05</lastmod>
+    <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -45,7 +45,7 @@
   <!-- Referral Page -->
   <url>
     <loc>https://vsol.software/referral.html</loc>
-    <lastmod>2025-11-05</lastmod>
+    <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
