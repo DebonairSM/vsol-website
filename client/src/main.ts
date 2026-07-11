@@ -49,9 +49,13 @@ function initBookingModal() {
   // Open modal button - use event delegation since it's loaded dynamically
   document.addEventListener('click', (e) => {
     const target = e.target as HTMLElement;
-    if (target.id === 'open-booking-modal' || target.closest('#open-booking-modal')) {
+    const trigger = target.closest<HTMLElement>('#open-booking-modal');
+    if (trigger) {
       e.preventDefault();
-      trackEvent('booking_modal_open', { offer: 'consultation', source: 'footer_contact' });
+      trackEvent('booking_modal_open', {
+        offer: 'consultation',
+        source: trigger.getAttribute('data-analytics-source') || 'unknown'
+      });
       openModal();
     }
   });

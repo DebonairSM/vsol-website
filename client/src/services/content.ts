@@ -19,6 +19,25 @@ export interface ContentData {
       description: string;
     }>;
   };
+  proof: {
+    title: string;
+    subtitle: string;
+    disclaimer: string;
+    caseStudies: Array<{
+      label: string;
+      situation: string;
+      contribution: string;
+      result: string;
+      technologies: string[];
+    }>;
+    trustMarkers: Array<{
+      icon: string;
+      label: string;
+      detail: string;
+    }>;
+    ctaLabel: string;
+    ctaSubtext: string;
+  };
   careers: {
     title: string;
     subtitle: string;
@@ -61,6 +80,9 @@ export async function loadContent() {
 
   // Load services content
   loadServices(content.services);
+
+  // Load proof content
+  loadProof(content.proof);
 
   // Load careers content
   loadCareers(content.careers);
@@ -179,6 +201,76 @@ function loadServices(services: ContentData['services']) {
         `
           )
           .join('')}
+      </div>
+    </div>
+  `;
+
+  section.innerHTML = html;
+}
+
+function loadProof(proof: ContentData['proof']) {
+  const section = document.getElementById('proof');
+  if (!section) return;
+
+  const html = `
+    <div class="max-w-6xl mx-auto">
+      <div class="flex mb-6">
+        <div class="w-2 bg-accent-500 mr-6 flex-shrink-0"></div>
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-black mb-4 uppercase">${proof.title}</h2>
+          <p class="text-xl text-gray-700">${proof.subtitle}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+        ${proof.caseStudies
+          .map(
+            (study) => `
+          <div class="card flex flex-col">
+            <span class="inline-block self-start text-xs font-bold uppercase tracking-wide text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-4">${study.label}</span>
+            <h3 class="font-bold text-gray-900 mb-1">Situation</h3>
+            <p class="text-gray-700 text-sm mb-4">${study.situation}</p>
+            <h3 class="font-bold text-gray-900 mb-1">VSol's Role</h3>
+            <p class="text-gray-700 text-sm mb-4">${study.contribution}</p>
+            <h3 class="font-bold text-gray-900 mb-1">Result</h3>
+            <p class="text-gray-700 text-sm mb-4">${study.result}</p>
+            <div class="mt-auto pt-4 border-t border-gray-200">
+              <p class="flex flex-wrap gap-2">
+                ${study.technologies
+                  .map((tech) => `<span class="text-xs font-semibold text-gray-600 bg-gray-100 px-2 py-1 rounded">${tech}</span>`)
+                  .join('')}
+              </p>
+            </div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+
+      <p class="text-sm text-gray-500 italic mb-16">${proof.disclaimer}</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        ${proof.trustMarkers
+          .map(
+            (marker) => `
+          <div class="flex items-start gap-3">
+            <span class="material-icons text-accent-500 flex-shrink-0" style="font-size: 28px;">${marker.icon}</span>
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">${marker.label}</h4>
+              <p class="text-gray-600 text-sm">${marker.detail}</p>
+            </div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="text-center">
+        <button id="open-booking-modal" class="inline-flex items-center gap-2 bg-accent-500 text-white px-8 py-4 rounded-lg shadow-lg hover:bg-accent-600 hover:shadow-xl transition-all duration-300 font-bold text-lg cursor-pointer" data-analytics-event="consultation_cta_click" data-analytics-offer="consultation" data-analytics-source="proof_section">
+          <span class="material-icons">calendar_month</span>
+          ${proof.ctaLabel}
+        </button>
+        <p class="text-gray-600 text-sm mt-3">${proof.ctaSubtext}</p>
       </div>
     </div>
   `;

@@ -35,6 +35,63 @@
       }
     ]
   },
+  "proof": {
+    "title": "Proof, Not Promises",
+    "subtitle": "How nearshore teams and AI-enabled workflows show up in real engagements",
+    "disclaimer": "These are representative engagement profiles illustrating the kind of work we do, not disclosures of specific client records. Figures reflect typical ranges we see across similar projects, not guaranteed outcomes.",
+    "caseStudies": [
+      {
+        "label": "Staff Augmentation",
+        "situation": "A US-based SaaS company needed senior backend capacity fast, without the 3-6 month hiring cycle typical of onshore roles.",
+        "contribution": "VSol embedded two senior Node.js/TypeScript engineers within three weeks, integrated directly into the client's existing Scrum ceremonies, code review process, and CI/CD pipeline.",
+        "result": "Delivery cost per engineer typically runs 30-50% below an equivalent onshore hire, with the client's product team reporting no drop in sprint velocity after onboarding.",
+        "technologies": ["Node.js", "TypeScript", "PostgreSQL", "Docker", "GitHub Actions"]
+      },
+      {
+        "label": "Legacy Modernization",
+        "situation": "An enterprise client's core ASP.NET platform needed incremental modernization while the in-house team stayed focused on new feature work.",
+        "contribution": "A dedicated nearshore team, led under PMI PMP-certified project management, took ownership of the API layer and database optimization workstreams, with weekly stakeholder demos.",
+        "result": "Modernization progressed on its own timeline, in parallel with the client's ongoing feature work, without pulling senior in-house engineers off their roadmap.",
+        "technologies": ["ASP.NET Core", "SQL Server", "Azure", "Agile/Scrum"]
+      },
+      {
+        "label": "Agentic AI",
+        "situation": "A founder had a clear workflow idea for internal operations automation, but no engineering team to build it.",
+        "contribution": "Sunny CoWork paired the founder with AI-assisted, human-reviewed development, turning the idea into user stories, a working prototype, and a path to production.",
+        "result": "A working prototype in weeks rather than months, with a senior engineer reviewing every AI-generated change before it shipped, not autonomous, unreviewed code.",
+        "technologies": ["Claude / Codex-assisted development", "TypeScript", "Human-in-the-loop code review"]
+      }
+    ],
+    "trustMarkers": [
+      {
+        "icon": "verified",
+        "label": "10+ Years",
+        "detail": "Delivering nearshore software teams from Brazil to North American businesses"
+      },
+      {
+        "icon": "groups",
+        "label": "Brazil/US Collaboration Model",
+        "detail": "English-fluent engineers working overlapping US business hours, embedded in your existing tools and ceremonies"
+      },
+      {
+        "icon": "workspace_premium",
+        "label": "Certified Delivery",
+        "detail": "PMI PMP, Certified Scrum Master, and Scrum.org Kanban certifications on our project leads"
+      },
+      {
+        "icon": "forum",
+        "label": "Structured Communication",
+        "detail": "Daily/weekly stand-ups and sprint demos, with written status your team can review without a meeting"
+      },
+      {
+        "icon": "person",
+        "label": "Senior Leadership on Every Engagement",
+        "detail": "Direct access to Rommel, VSol's founder and technical lead, not a rotating account manager"
+      }
+    ],
+    "ctaLabel": "Schedule a Consultation",
+    "ctaSubtext": "Talk through your project with our technical lead before you commit to anything."
+  },
   "careers": {
     "title": "Work at VSol Software",
     "subtitle": "We are looking for the best in our field.",
