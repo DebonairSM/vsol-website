@@ -339,14 +339,14 @@ function loadContact(contact: ContentData['contact']) {
           <div>
             <h3 class="text-2xl font-bold mb-4">Contact</h3>
             <p class="mb-2">
-              Email: <a href="mailto:${contact.email}" class="text-accent-500 hover:underline">${contact.email}</a>
+              Email: <a href="mailto:${contact.email}" class="text-accent-500 hover:underline" data-analytics-offer="consultation" data-analytics-source="footer_contact">${contact.email}</a>
             </p>
             <p class="mb-6">
               Phone: ${contact.phone}
             </p>
-            
+
             ${contact.calendlyUrl ? `
-            <button id="open-booking-modal" class="inline-flex items-center gap-2 bg-accent-500 text-white px-6 py-3 rounded-lg hover:bg-accent-600 transition-colors mb-4 font-semibold cursor-pointer">
+            <button id="open-booking-modal" class="inline-flex items-center gap-2 bg-accent-500 text-white px-6 py-3 rounded-lg hover:bg-accent-600 transition-colors mb-4 font-semibold cursor-pointer" data-analytics-event="consultation_cta_click" data-analytics-offer="consultation" data-analytics-source="footer_contact">
               <span class="material-icons">calendar_month</span>
               Book a Meeting with Rommel
             </button>

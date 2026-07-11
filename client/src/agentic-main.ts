@@ -3,6 +3,7 @@ import { initNavigation } from './components/navigation';
 import { initSmoothScroll } from './utils/smooth-scroll';
 import { initCookieBanner } from './components/cookie-banner';
 import { loadGoogleAnalytics } from './utils/cookie-consent';
+import { initConversionTracking } from './utils/conversion-tracking';
 
 // Load agentic page content
 async function loadAgenticContent() {
@@ -227,9 +228,11 @@ async function init() {
     // Initialize cookie consent banner
     initCookieBanner();
 
-    // Load Google Analytics if consent is given
-    // Replace 'G-XXXXXXXXXX' with your actual Google Analytics measurement ID
-    loadGoogleAnalytics('G-XXXXXXXXXX');
+    // Load Google Analytics if consent is given (set VITE_GA_MEASUREMENT_ID at build time)
+    loadGoogleAnalytics(import.meta.env.VITE_GA_MEASUREMENT_ID);
+
+    // Track conversion-relevant clicks (Calendly, mailto, etc.)
+    initConversionTracking();
 
     // Initialize navigation
     initNavigation();

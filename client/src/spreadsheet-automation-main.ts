@@ -1,7 +1,16 @@
 import './styles/spreadsheet-automation.css';
+import { initCookieBanner } from './components/cookie-banner';
+import { loadGoogleAnalytics } from './utils/cookie-consent';
+import { trackEvent } from './utils/analytics';
+import { initConversionTracking } from './utils/conversion-tracking';
 
 // Smooth scroll navigation
 document.addEventListener('DOMContentLoaded', () => {
+    // Initialize cookie consent banner and analytics (set VITE_GA_MEASUREMENT_ID at build time)
+    initCookieBanner();
+    loadGoogleAnalytics(import.meta.env.VITE_GA_MEASUREMENT_ID);
+    initConversionTracking();
+
     // Smooth scrolling for anchor links
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
     
@@ -146,8 +155,11 @@ document.addEventListener('DOMContentLoaded', () => {
             return response.json();
         })
         .then(data => {
+            trackEvent('lead_form_submit', { offer: formType, source: 'spreadsheet_automation_page' });
+
             // Redirect to Calendly
             const calendlyUrl = 'https://calendly.com/vsol/meeting-with-bandeira';
+            trackEvent('calendly_click', { offer: formType, source: 'spreadsheet_automation_redirect' });
             window.location.href = calendlyUrl;
         })
         .catch(error => {

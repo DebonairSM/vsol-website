@@ -245,6 +245,38 @@ To disable email notifications, set `REFERRAL_NOTIFICATION_ENABLED=false` in you
 | ADMIN_EMAIL | Email address to receive referral notifications | rommel@vsol.software |
 | REFERRAL_NOTIFICATION_ENABLED | Enable/disable email notifications | true |
 | RENDER_API_KEY | Render API key for MCP server (optional) | - |
+| VITE_GA_MEASUREMENT_ID | Google Analytics 4 measurement ID (client-side, optional) | - |
+
+## Analytics & Conversion Tracking
+
+Google Analytics is loaded client-side only after the visitor accepts cookies via the consent banner (`client/src/components/cookie-banner.ts`). No GA request is made before consent — `hasConsentForAll()` gates both the initial script load and every tracked event.
+
+### Setup
+
+1. Create a GA4 property and copy its measurement ID (`G-XXXXXXXXXX`).
+2. Set `VITE_GA_MEASUREMENT_ID` in the environment that runs `npm run build` (e.g. your host's build-time env vars, or a local `.env` for `npm run dev`). Vite inlines `VITE_`-prefixed vars into the client bundle at **build time** — setting it only at runtime (e.g. in production process env without rebuilding) has no effect.
+3. If the variable is unset, `loadGoogleAnalytics()` logs a warning and skips loading GA entirely — the site still works, it just isn't measured.
+
+### What gets tracked
+
+Once consent is granted, `client/src/utils/analytics.ts` (`trackEvent`) sends GA4 events for:
+
+| Event | Fired when | Key params |
+|-------|-----------|------------|
+| `consultation_cta_click` | "Book a Meeting with Rommel" CTA is clicked | `offer=consultation`, `source=footer_contact` |
+| `booking_modal_open` | The booking modal becomes visible | `offer=consultation`, `source=footer_contact` |
+| `calendly_click` | Any outbound link to `calendly.com`, or a script-driven redirect to Calendly after a lead form submits | `offer`, `source` |
+| `mailto_click` | Any `mailto:` link | `offer`, `source` |
+| `sunny_cowork_cta_click` | The "Sunny CoWork" nav badge (desktop or mobile) | `offer=sunny_cowork`, `source=nav` / `nav_mobile` |
+| `lead_form_submit` | The spreadsheet scan/challenge form successfully posts to `/api/leads` | `offer=scan` / `challenge`, `source=spreadsheet_automation_page` |
+
+Every event also carries `page_path` (from `location.pathname`).
+
+Two tracking mechanisms feed these events:
+- **Explicit CTAs** — elements tagged with `data-analytics-event` (+ optional `data-analytics-offer` / `data-analytics-source`), read by a single delegated click listener (`client/src/utils/conversion-tracking.ts`). Use this for CTAs whose purpose isn't derivable from their `href` (e.g. the Sunny CoWork badge, the modal-opening button).
+- **Automatic detection** — any `mailto:` or `calendly.com` link on the page is tracked automatically, even without a `data-analytics-event` attribute, so outbound/email conversions are never missed. Add `data-analytics-offer` / `data-analytics-source` to a link or an ancestor to label it; otherwise it's tracked with those fields empty.
+
+`initConversionTracking()` is called once per page from that page's entry script (`main.ts`, `agentic-main.ts`, `spreadsheet-automation-main.ts`) alongside `initCookieBanner()` and `loadGoogleAnalytics()`.
 
 ## Render MCP Server
 

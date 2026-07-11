@@ -144,7 +144,7 @@
         <!-- Desktop Navigation -->
         <div id="nav-menu" class="hidden md:flex space-x-8 items-center">
           <a href="#services" class="nav-link text-primary-600 hover:text-primary-700 transition-colors">Services</a>
-          <a href="/agentic.html" class="ai-nav-badge" aria-label="Learn about Sunny CoWork">
+          <a href="/agentic.html" class="ai-nav-badge" aria-label="Learn about Sunny CoWork" data-analytics-event="sunny_cowork_cta_click" data-analytics-offer="sunny_cowork" data-analytics-source="nav">
             <svg class="ai-nav-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <circle cx="12" cy="12" r="2" fill="url(#navGradient1)" />
               <circle cx="6" cy="8" r="1.5" fill="url(#navGradient2)" />
@@ -181,7 +181,7 @@
       <!-- Mobile Navigation -->
       <div id="mobile-nav" class="hidden md:hidden mt-4 space-y-2">
         <a href="#services" class="block text-primary-600 hover:text-primary-700 py-2">Services</a>
-        <a href="/agentic.html" class="ai-nav-badge-mobile" aria-label="Learn about Sunny CoWork">
+        <a href="/agentic.html" class="ai-nav-badge-mobile" aria-label="Learn about Sunny CoWork" data-analytics-event="sunny_cowork_cta_click" data-analytics-offer="sunny_cowork" data-analytics-source="nav_mobile">
           <svg class="ai-nav-icon-mobile" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <circle cx="12" cy="12" r="2" fill="url(#navGradientMobile1)" />
             <circle cx="6" cy="8" r="1.5" fill="url(#navGradientMobile2)" />
@@ -371,12 +371,14 @@
               No obligation
             </li>
           </ul>
-          <a 
-            href="https://calendly.com/vsol/meeting-with-bandeira" 
+          <a
+            href="https://calendly.com/vsol/meeting-with-bandeira"
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Schedule a consultation call with VSol Software on Calendly"
             class="flex items-center justify-center gap-2 w-full px-8 py-4 bg-accent-500 text-white font-bold rounded-lg shadow-lg hover:bg-accent-600 hover:shadow-xl transition-all duration-300"
+            data-analytics-offer="consultation"
+            data-analytics-source="booking_modal"
           >
             <span class="material-icons">calendar_month</span>
             Schedule Your Call
@@ -385,7 +387,7 @@
 
         <!-- Alternative Contact -->
         <div class="text-center text-sm text-gray-600">
-          <p>Prefer email? Reach out at <a href="mailto:rommel@vsol.software" class="text-primary-600 hover:underline font-semibold">rommel@vsol.software</a></p>
+          <p>Prefer email? Reach out at <a href="mailto:rommel@vsol.software" class="text-primary-600 hover:underline font-semibold" data-analytics-offer="consultation" data-analytics-source="booking_modal">rommel@vsol.software</a></p>
         </div>
       </div>
     </div>
