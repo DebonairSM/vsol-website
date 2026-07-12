@@ -11,6 +11,12 @@ document.addEventListener('DOMContentLoaded', () => {
     loadGoogleAnalytics(import.meta.env.VITE_GA_MEASUREMENT_ID);
     initConversionTracking();
 
+    // Set current year in footer
+    const yearElement = document.getElementById('current-year');
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear().toString();
+    }
+
     // Smooth scrolling for anchor links
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
     

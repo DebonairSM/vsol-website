@@ -2,6 +2,12 @@ import './styles/sunny.css';
 
 // Smooth scroll navigation
 document.addEventListener('DOMContentLoaded', () => {
+    // Set current year in footer
+    const yearElement = document.getElementById('current-year');
+    if (yearElement) {
+        yearElement.textContent = new Date().getFullYear().toString();
+    }
+
     // Smooth scrolling for anchor links
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
     

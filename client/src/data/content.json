@@ -175,27 +175,22 @@
     ]
   },
   "events": {
-    "title": "Events",
-    "subtitle": "Getting out and having fun",
+    "title": "Culture",
+    "subtitle": "How our distributed team stays connected",
     "items": [
       {
-        "title": "The Developers Conference",
-        "description": "With teams distributed throughout Brazil, we attend events together in Florianopolis, Sao Paulo, and beyond.",
-        "image": "/images/tdc2019.jpg"
-      },
-      {
-        "title": "Coworking",
-        "description": "We take advantage of our periodical coworking events to catch up and share crucial knowledge about our work.",
+        "title": "Coworking Days",
+        "description": "We hold periodic in-person coworking sessions so distributed team members can catch up and share knowledge face-to-face.",
         "image": "/images/VSol Coworking Dec 3 '18.jpeg"
       },
       {
-        "title": "Christmas Party",
-        "description": "For, more than just a day, Christmas is a state of mind. It is found throughout the year whenever faith overcomes doubt, hope conquers despair, and love triumphs over hate. It is present when men of any creed bring love and understanding to the hearts of their fellow man. We had a great time with family and friends, enjoying secret santa and good food.",
+        "title": "Team Celebrations",
+        "description": "We celebrate the holidays together as a team, with a Secret Santa exchange and good food.",
         "image": "/images/christmas_party_vsol.jpg"
       },
       {
-        "title": "Paintball",
-        "description": "Paintball is a game developed in the 1980s in which players eliminate opponents from play by hitting them with dye-filled, breakable, oil and gelatin paintballs, or pellets, usually shot from a carbon dioxide or compressed air (Nitrogen) powered paintball marker. We had fun with family and friends at this exciting event.",
+        "title": "Team Building",
+        "description": "We invest in getting our team together in person for events like paintball, building the trust and rapport that carries over into how we work.",
         "image": "/images/paintball_vsol.png"
       }
     ]

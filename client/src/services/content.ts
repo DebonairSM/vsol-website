@@ -357,25 +357,13 @@ function loadCareers(careers: ContentData['careers']) {
           .map(
             (position) => `
           <div class="card">
-            <h3 class="text-2xl font-bold mb-4 text-primary-600">${position.title}</h3>
+            <h3 class="text-2xl font-bold mb-3 text-primary-600">${position.title}</h3>
             <p class="text-gray-700 mb-4">${position.description}</p>
-            <p class="text-sm text-gray-600 mb-4">
-              If you are interested, send your resume to 
+            <p class="text-sm text-gray-600">
+              Send your resume to
               <a href="mailto:${position.email}" class="text-primary-600 hover:underline">${position.email}</a>
+              for the full requirements.
             </p>
-            
-            <h4 class="font-bold text-lg mt-6 mb-2">Needed Skills</h4>
-            <ul class="list-disc list-inside text-gray-700 mb-4">
-              ${position.needed.map((skill) => `<li>${skill}</li>`).join('')}
-            </ul>
-            
-            <h4 class="font-bold text-lg mb-2">Desirable</h4>
-            <ul class="list-disc list-inside text-gray-700 mb-4">
-              ${position.desirable.map((skill) => `<li>${skill}</li>`).join('')}
-            </ul>
-            
-            <h4 class="font-bold text-lg mb-2">Big Plus</h4>
-            <p class="text-gray-700">${position.bigPlus}</p>
           </div>
         `
           )
