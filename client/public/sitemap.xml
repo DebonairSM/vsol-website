@@ -1,38 +1,38 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-  
+
   <!-- Home Page -->
   <url>
-    <loc>https://vsol.software/</loc>
+    <loc>https://www.vsol.software/</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://vsol.software/images/og/og-homepage.png</image:loc>
+      <image:loc>https://www.vsol.software/images/og/og-homepage.png</image:loc>
       <image:title>Visual Solutions Software Consultants</image:title>
     </image:image>
   </url>
 
-  <!-- Agentic AI Page -->
+  <!-- Sunny CoWork (formerly Agentic AI) -->
   <url>
-    <loc>https://vsol.software/agentic.html</loc>
+    <loc>https://www.vsol.software/agentic</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <image:image>
-      <image:loc>https://vsol.software/images/og/og-sunny-cowork.png</image:loc>
+      <image:loc>https://www.vsol.software/images/og/og-sunny-cowork.png</image:loc>
       <image:title>Sunny CoWork by VSol Software</image:title>
     </image:image>
     <image:image>
-      <image:loc>https://vsol.software/images/rommel-headshot.jpg</image:loc>
+      <image:loc>https://www.vsol.software/images/rommel-headshot.jpg</image:loc>
       <image:title>Rommel - Sunny CoWork Lead</image:title>
     </image:image>
   </url>
 
-  <!-- Sunny Page -->
+  <!-- Sunny AI Agent Page -->
   <url>
-    <loc>https://vsol.software/sunny.html</loc>
+    <loc>https://www.vsol.software/sunny</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
@@ -40,23 +40,22 @@
 
   <!-- Spreadsheet Automation Page -->
   <url>
-    <loc>https://vsol.software/spreadsheet-automation.html</loc>
+    <loc>https://www.vsol.software/spreadsheet-automation</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <image:image>
-      <image:loc>https://vsol.software/images/og/og-exit-plan.png</image:loc>
+      <image:loc>https://www.vsol.software/images/og/og-exit-plan.png</image:loc>
       <image:title>The Exit Plan by VSol Software</image:title>
     </image:image>
   </url>
-  
+
   <!-- Referral Page -->
   <url>
-    <loc>https://vsol.software/referral.html</loc>
+    <loc>https://www.vsol.software/referral</loc>
     <lastmod>2026-07-11</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
-  
-</urlset>
 
+</urlset>

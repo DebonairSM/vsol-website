@@ -22,13 +22,19 @@ if (!input || typeof input !== 'object') {
 /** Basenames of the HTML files registered as build entries, e.g. "sunny.html". */
 const entryPages = new Set(Object.values(input).map((p) => path.basename(p)));
 
-/** Normalize an href/URL path to a client page basename, or null if it is not a local .html page. */
+/**
+ * Normalize an href/URL path to a client page basename, or null if it is not a local page.
+ * Canonical URLs are extensionless ("/agentic" serves client/agentic.html), so a
+ * single-segment path without an extension maps to "<segment>.html".
+ */
 function toPageName(href: string): string | null {
   if (/^(https?:|mailto:|tel:|#)/i.test(href)) return null;
   const withoutHashOrQuery = href.split(/[#?]/)[0];
   if (withoutHashOrQuery === '/' || withoutHashOrQuery === '') return 'index.html';
   const cleaned = withoutHashOrQuery.replace(/^\.?\//, '');
-  return cleaned.endsWith('.html') ? cleaned : null;
+  if (cleaned.endsWith('.html')) return cleaned;
+  if (/^[\w-]+$/.test(cleaned)) return `${cleaned}.html`;
+  return null;
 }
 
 /** Collect local .html pages linked from <nav> and <footer> blocks of every client/*.html file. */
