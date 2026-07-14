@@ -1,0 +1,44 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4c1d95"/>
+      <stop offset="55%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="node1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a855f7"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Large network motif, right side -->
+  <g stroke="url(#node1)" stroke-width="2.5" stroke-opacity="0.7">
+    <line x1="980" y1="315" x2="860" y2="180"/>
+    <line x1="980" y1="315" x2="1120" y2="180"/>
+    <line x1="980" y1="315" x2="860" y2="450"/>
+    <line x1="980" y1="315" x2="1120" y2="450"/>
+  </g>
+  <circle cx="980" cy="315" r="26" fill="#ffffff"/>
+  <circle cx="860" cy="180" r="16" fill="url(#node1)"/>
+  <circle cx="1120" cy="180" r="16" fill="url(#node1)"/>
+  <circle cx="860" cy="450" r="16" fill="url(#node1)"/>
+  <circle cx="1120" cy="450" r="16" fill="url(#node1)"/>
+
+  <!-- Badge -->
+  <rect x="80" y="90" width="230" height="44" rx="22" fill="#ffffff" fill-opacity="0.15"/>
+  <text x="103" y="119" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff">NOW AVAILABLE</text>
+
+  <!-- Title -->
+  <text x="78" y="230" font-family="Arial, Helvetica, sans-serif" font-size="72" font-weight="800" fill="#ffffff">Sunny CoWork</text>
+
+  <!-- Subtitle -->
+  <text x="80" y="300" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="600" fill="#ffffff">Systems That Learn How You Work</text>
+  <text x="80" y="345" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#e0e7ff">AI coworking powered by Codex or Claude &#8212; from</text>
+  <text x="80" y="380" font-family="Arial, Helvetica, sans-serif" font-size="26" fill="#e0e7ff">conversation to working MVP in days.</text>
+
+  <!-- Footer brand row -->
+  <text x="80" y="560" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800" fill="#ffffff">VSol Software</text>
+  <text x="80" y="590" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#e0e7ff">vsol.software/agentic</text>
+</svg>

@@ -1,0 +1,66 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+
+  <!-- Spreadsheet mockup (left, small, faded/error) -->
+  <g transform="translate(830,110)">
+    <rect x="0" y="0" width="290" height="190" rx="8" fill="#ffffff" fill-opacity="0.06" stroke="#64748b" stroke-opacity="0.4"/>
+    <rect x="0" y="0" width="290" height="34" rx="8" fill="#217346" fill-opacity="0.55"/>
+    <text x="14" y="23" font-family="Arial, Helvetica, sans-serif" font-size="14" fill="#ffffff">FINAL_v9_REAL.xlsx</text>
+    <g stroke="#475569" stroke-width="1">
+      <line x1="0" y1="70" x2="290" y2="70"/>
+      <line x1="0" y1="110" x2="290" y2="110"/>
+      <line x1="0" y1="150" x2="290" y2="150"/>
+      <line x1="72" y1="34" x2="72" y2="190"/>
+      <line x1="144" y1="34" x2="144" y2="190"/>
+      <line x1="216" y1="34" x2="216" y2="190"/>
+    </g>
+    <text x="90" y="95" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#ef4444">#REF!</text>
+  </g>
+
+  <!-- Arrow -->
+  <g stroke="url(#accentGrad)" stroke-width="6" fill="none" stroke-linecap="round">
+    <line x1="1000" y1="330" x2="1000" y2="390"/>
+    <polyline points="978,368 1000,394 1022,368"/>
+  </g>
+
+  <!-- Dashboard mockup (below spreadsheet) -->
+  <g transform="translate(830,410)">
+    <rect x="0" y="0" width="290" height="130" rx="8" fill="#ffffff" fill-opacity="0.08" stroke="url(#accentGrad)" stroke-opacity="0.8"/>
+    <rect x="16" y="16" width="120" height="44" rx="6" fill="#8b5cf6" fill-opacity="0.25"/>
+    <text x="26" y="38" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff">1,247</text>
+    <text x="26" y="54" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#cbd5e1">ACTIVE TASKS</text>
+    <rect x="154" y="16" width="120" height="44" rx="6" fill="#06b6d4" fill-opacity="0.25"/>
+    <text x="164" y="38" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" fill="#ffffff">98%</text>
+    <text x="164" y="54" font-family="Arial, Helvetica, sans-serif" font-size="10" fill="#cbd5e1">AUTOMATED</text>
+    <rect x="16" y="76" width="258" height="10" rx="5" fill="#334155"/>
+    <rect x="16" y="76" width="200" height="10" rx="5" fill="url(#accentGrad)"/>
+    <rect x="16" y="96" width="258" height="10" rx="5" fill="#334155"/>
+    <rect x="16" y="96" width="150" height="10" rx="5" fill="url(#accentGrad)"/>
+  </g>
+
+  <!-- Eyebrow -->
+  <text x="80" y="150" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="700" letter-spacing="2" fill="#06b6d4">THE EXIT PLAN</text>
+
+  <!-- Title -->
+  <text x="78" y="235" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="800" fill="#ffffff">You built your business</text>
+  <text x="78" y="300" font-family="Arial, Helvetica, sans-serif" font-size="56" font-weight="800" fill="#ffffff">in spreadsheets.</text>
+
+  <!-- Subtitle -->
+  <text x="80" y="360" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#cbd5e1">Now let's automate it into a system that runs</text>
+  <text x="80" y="396" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#cbd5e1">without you.</text>
+
+  <!-- Footer brand row -->
+  <text x="80" y="560" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="800" fill="#ffffff">VSol Software</text>
+  <text x="80" y="590" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#94a3b8">vsol.software/spreadsheet-automation</text>
+</svg>

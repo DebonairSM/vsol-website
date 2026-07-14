@@ -105,7 +105,7 @@ Located in [client/public/images/](../../public/images/):
 - `sunny-face.png` — Sunny avatar (round amber sun with face).
 - `rommel-headshot.jpg` — founder portrait, used on Agentic "Agent Master" section.
 - `background.jpg`, `career-background.jpg` — full-bleed hero/career backgrounds.
-- `christmas_party_vsol.jpg`, `paintball_vsol.png`, `tdc2019.jpg`, `VSol Coworking Dec 3 '18.jpeg` — event photos. Keep candid + warm-toned.
+- `christmas_party_vsol.jpg`, `paintball_vsol.png`, `VSol Coworking Dec 3 '18.jpeg` — event photos. Keep candid + warm-toned; avoid photos with a baked-in date/year overlay.
 - `favicon.ico` — VSol mark.
 
 ## File map

@@ -2,9 +2,13 @@ import contentData from '../data/content.json';
 
 export interface ContentData {
   hero: {
+    eyebrow: string;
     title: string;
     subtitle: string;
     description: string;
+    outcomes: string[];
+    primaryCta: string;
+    secondaryCta: string;
   };
   services: {
     title: string;
@@ -14,6 +18,38 @@ export interface ContentData {
       title: string;
       description: string;
     }>;
+  };
+  engagement: {
+    title: string;
+    subtitle: string;
+    options: Array<{
+      title: string;
+      tagline: string;
+      description: string;
+      ctaLabel: string;
+      ctaType: 'modal' | 'link';
+      href?: string;
+      analyticsOffer?: string;
+    }>;
+  };
+  proof: {
+    title: string;
+    subtitle: string;
+    disclaimer: string;
+    caseStudies: Array<{
+      label: string;
+      situation: string;
+      contribution: string;
+      result: string;
+      technologies: string[];
+    }>;
+    trustMarkers: Array<{
+      icon: string;
+      label: string;
+      detail: string;
+    }>;
+    ctaLabel: string;
+    ctaSubtext: string;
   };
   careers: {
     title: string;
@@ -58,6 +94,12 @@ export async function loadContent() {
   // Load services content
   loadServices(content.services);
 
+  // Load engagement options content
+  loadEngagement(content.engagement);
+
+  // Load proof content
+  loadProof(content.proof);
+
   // Load careers content
   loadCareers(content.careers);
 
@@ -69,14 +111,47 @@ export async function loadContent() {
 }
 
 function loadHero(hero: ContentData['hero']) {
+  const eyebrowElement = document.getElementById('hero-eyebrow');
+  if (eyebrowElement) {
+    eyebrowElement.textContent = hero.eyebrow;
+  }
+
+  const titleElement = document.getElementById('hero-title');
+  if (titleElement) {
+    titleElement.textContent = hero.title;
+  }
+
   const descElement = document.getElementById('hero-description');
   if (descElement) {
-    // Replace "software planning and execution" with styled version
+    // Highlight "AI-enabled human-reviewed workflows" with the signature styled treatment
     const styledDescription = hero.description.replace(
-      /software planning and execution/gi,
-      '<span class="software-phrase"><span class="software-word">software</span> <span class="planning-execution">planning and execution</span></span>'
+      /AI-enabled human-reviewed workflows/gi,
+      '<span class="software-phrase"><span class="software-word">AI-enabled</span> <span class="planning-execution">human-reviewed workflows</span></span>'
     );
     descElement.innerHTML = styledDescription;
+  }
+
+  const outcomesElement = document.getElementById('hero-outcomes');
+  if (outcomesElement) {
+    outcomesElement.innerHTML = hero.outcomes
+      .map(
+        (outcome) => `
+        <li class="flex items-start gap-3">
+          <span class="material-icons text-accent-400 flex-shrink-0" style="font-size: 22px;">check_circle</span>
+          <span class="text-base leading-snug">${outcome}</span>
+        </li>`
+      )
+      .join('');
+  }
+
+  const primaryCtaElement = document.getElementById('hero-primary-cta-label');
+  if (primaryCtaElement) {
+    primaryCtaElement.textContent = hero.primaryCta;
+  }
+
+  const secondaryCtaElement = document.getElementById('hero-secondary-cta-label');
+  if (secondaryCtaElement) {
+    secondaryCtaElement.textContent = hero.secondaryCta;
   }
 }
 
@@ -149,6 +224,120 @@ function loadServices(services: ContentData['services']) {
   section.innerHTML = html;
 }
 
+function loadEngagement(engagement: ContentData['engagement']) {
+  const section = document.getElementById('engagement');
+  if (!section) return;
+
+  const html = `
+    <div class="max-w-6xl mx-auto">
+      <div class="flex mb-12">
+        <div class="w-2 bg-accent-500 mr-6 flex-shrink-0"></div>
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-black mb-4 uppercase">${engagement.title}</h2>
+          <p class="text-xl text-gray-700">${engagement.subtitle}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        ${engagement.options
+          .map((option) => {
+            const cta =
+              option.ctaType === 'modal'
+                ? `<button id="open-booking-modal" class="inline-flex items-center gap-2 bg-accent-500 text-white px-6 py-3 rounded-lg hover:bg-accent-600 transition-colors font-semibold cursor-pointer w-full justify-center" data-analytics-event="consultation_cta_click" data-analytics-offer="staff_augmentation" data-analytics-source="ways_we_help">
+                    <span class="material-icons">calendar_month</span>
+                    ${option.ctaLabel}
+                  </button>`
+                : `<a href="${option.href}" class="inline-flex items-center gap-2 bg-gradient-to-r from-purple-600 to-cyan-600 text-white px-6 py-3 rounded-lg hover:from-purple-700 hover:to-cyan-700 transition-all duration-300 font-semibold shadow-md hover:shadow-lg w-full justify-center" data-analytics-event="${option.analyticsOffer}_cta_click" data-analytics-offer="${option.analyticsOffer}" data-analytics-source="ways_we_help">
+                    ${option.ctaLabel}
+                  </a>`;
+
+            return `
+          <div class="card flex flex-col">
+            <span class="inline-block self-start text-xs font-bold uppercase tracking-wide text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-4">${option.tagline}</span>
+            <h3 class="text-2xl font-bold mb-3 text-primary-600">${option.title}</h3>
+            <p class="text-gray-700 mb-6 flex-grow">${option.description}</p>
+            ${cta}
+          </div>
+        `;
+          })
+          .join('')}
+      </div>
+    </div>
+  `;
+
+  section.innerHTML = html;
+}
+
+function loadProof(proof: ContentData['proof']) {
+  const section = document.getElementById('proof');
+  if (!section) return;
+
+  const html = `
+    <div class="max-w-6xl mx-auto">
+      <div class="flex mb-6">
+        <div class="w-2 bg-accent-500 mr-6 flex-shrink-0"></div>
+        <div>
+          <h2 class="text-4xl md:text-5xl font-bold text-black mb-4 uppercase">${proof.title}</h2>
+          <p class="text-xl text-gray-700">${proof.subtitle}</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+        ${proof.caseStudies
+          .map(
+            (study) => `
+          <div class="card flex flex-col">
+            <span class="inline-block self-start text-xs font-bold uppercase tracking-wide text-primary-600 bg-primary-50 px-3 py-1 rounded-full mb-4">${study.label}</span>
+            <h3 class="font-bold text-gray-900 mb-1">Situation</h3>
+            <p class="text-gray-700 text-sm mb-4">${study.situation}</p>
+            <h3 class="font-bold text-gray-900 mb-1">VSol's Role</h3>
+            <p class="text-gray-700 text-sm mb-4">${study.contribution}</p>
+            <h3 class="font-bold text-gray-900 mb-1">Result</h3>
+            <p class="text-gray-700 text-sm mb-4">${study.result}</p>
+            <div class="mt-auto pt-4 border-t border-gray-200">
+              <p class="flex flex-wrap gap-2">
+                ${study.technologies
+                  .map((tech) => `<span class="text-xs font-semibold text-gray-600 bg-gray-100 px-2 py-1 rounded">${tech}</span>`)
+                  .join('')}
+              </p>
+            </div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+
+      <p class="text-sm text-gray-500 italic mb-16">${proof.disclaimer}</p>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+        ${proof.trustMarkers
+          .map(
+            (marker) => `
+          <div class="flex items-start gap-3">
+            <span class="material-icons text-accent-500 flex-shrink-0" style="font-size: 28px;">${marker.icon}</span>
+            <div>
+              <h4 class="font-bold text-gray-900 mb-1">${marker.label}</h4>
+              <p class="text-gray-600 text-sm">${marker.detail}</p>
+            </div>
+          </div>
+        `
+          )
+          .join('')}
+      </div>
+
+      <div class="text-center">
+        <button id="open-booking-modal" class="inline-flex items-center gap-2 bg-accent-500 text-white px-8 py-4 rounded-lg shadow-lg hover:bg-accent-600 hover:shadow-xl transition-all duration-300 font-bold text-lg cursor-pointer" data-analytics-event="consultation_cta_click" data-analytics-offer="consultation" data-analytics-source="proof_section">
+          <span class="material-icons">calendar_month</span>
+          ${proof.ctaLabel}
+        </button>
+        <p class="text-gray-600 text-sm mt-3">${proof.ctaSubtext}</p>
+      </div>
+    </div>
+  `;
+
+  section.innerHTML = html;
+}
+
 function loadCareers(careers: ContentData['careers']) {
   const section = document.getElementById('career');
   if (!section) return;
@@ -168,25 +357,13 @@ function loadCareers(careers: ContentData['careers']) {
           .map(
             (position) => `
           <div class="card">
-            <h3 class="text-2xl font-bold mb-4 text-primary-600">${position.title}</h3>
+            <h3 class="text-2xl font-bold mb-3 text-primary-600">${position.title}</h3>
             <p class="text-gray-700 mb-4">${position.description}</p>
-            <p class="text-sm text-gray-600 mb-4">
-              If you are interested, send your resume to 
+            <p class="text-sm text-gray-600">
+              Send your resume to
               <a href="mailto:${position.email}" class="text-primary-600 hover:underline">${position.email}</a>
+              for the full requirements.
             </p>
-            
-            <h4 class="font-bold text-lg mt-6 mb-2">Needed Skills</h4>
-            <ul class="list-disc list-inside text-gray-700 mb-4">
-              ${position.needed.map((skill) => `<li>${skill}</li>`).join('')}
-            </ul>
-            
-            <h4 class="font-bold text-lg mb-2">Desirable</h4>
-            <ul class="list-disc list-inside text-gray-700 mb-4">
-              ${position.desirable.map((skill) => `<li>${skill}</li>`).join('')}
-            </ul>
-            
-            <h4 class="font-bold text-lg mb-2">Big Plus</h4>
-            <p class="text-gray-700">${position.bigPlus}</p>
           </div>
         `
           )
@@ -302,14 +479,14 @@ function loadContact(contact: ContentData['contact']) {
           <div>
             <h3 class="text-2xl font-bold mb-4">Contact</h3>
             <p class="mb-2">
-              Email: <a href="mailto:${contact.email}" class="text-accent-500 hover:underline">${contact.email}</a>
+              Email: <a href="mailto:${contact.email}" class="text-accent-500 hover:underline" data-analytics-offer="consultation" data-analytics-source="footer_contact">${contact.email}</a>
             </p>
             <p class="mb-6">
               Phone: ${contact.phone}
             </p>
-            
+
             ${contact.calendlyUrl ? `
-            <button id="open-booking-modal" class="inline-flex items-center gap-2 bg-accent-500 text-white px-6 py-3 rounded-lg hover:bg-accent-600 transition-colors mb-4 font-semibold cursor-pointer">
+            <button id="open-booking-modal" class="inline-flex items-center gap-2 bg-accent-500 text-white px-6 py-3 rounded-lg hover:bg-accent-600 transition-colors mb-4 font-semibold cursor-pointer" data-analytics-event="consultation_cta_click" data-analytics-offer="consultation" data-analytics-source="footer_contact">
               <span class="material-icons">calendar_month</span>
               Book a Meeting with Rommel
             </button>

@@ -10,9 +10,9 @@
   },
   "featuredProducts": [
     {
-      "badge": "NEW PRODUCT",
-      "title": "Sunny CoWork",
-      "description": "A guided AI coworking experience for teams that want custom software without a long discovery cycle.",
+      "badge": "TRY IT",
+      "title": "Meet Sunny",
+      "description": "Sunny CoWork's conversational AI agent. Describe your workflow out loud and watch requirements and a working prototype take shape.",
       "features": [
         "Natural conversation to user stories",
         "Codex or Claude-assisted development",
@@ -20,7 +20,7 @@
         "VSol oversight from architecture to launch"
       ],
       "link": "/sunny.html",
-      "buttonText": "Explore Sunny CoWork",
+      "buttonText": "Talk to Sunny",
       "highlight": true
     }
   ],

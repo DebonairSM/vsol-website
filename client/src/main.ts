@@ -5,6 +5,8 @@ import { initSmoothScroll } from './utils/smooth-scroll';
 import { Carousel } from './components/carousel';
 import { initCookieBanner } from './components/cookie-banner';
 import { loadGoogleAnalytics } from './utils/cookie-consent';
+import { trackEvent } from './utils/analytics';
+import { initConversionTracking } from './utils/conversion-tracking';
 
 // Initialize booking modal
 function initBookingModal() {
@@ -47,8 +49,13 @@ function initBookingModal() {
   // Open modal button - use event delegation since it's loaded dynamically
   document.addEventListener('click', (e) => {
     const target = e.target as HTMLElement;
-    if (target.id === 'open-booking-modal' || target.closest('#open-booking-modal')) {
+    const trigger = target.closest<HTMLElement>('#open-booking-modal');
+    if (trigger) {
       e.preventDefault();
+      trackEvent('booking_modal_open', {
+        offer: 'consultation',
+        source: trigger.getAttribute('data-analytics-source') || 'unknown'
+      });
       openModal();
     }
   });
@@ -66,9 +73,11 @@ async function init() {
     // Initialize cookie consent banner
     initCookieBanner();
 
-    // Load Google Analytics if consent is given
-    // Replace 'G-XXXXXXXXXX' with your actual Google Analytics measurement ID
-    loadGoogleAnalytics('G-XXXXXXXXXX');
+    // Load Google Analytics if consent is given (set VITE_GA_MEASUREMENT_ID at build time)
+    loadGoogleAnalytics(import.meta.env.VITE_GA_MEASUREMENT_ID);
+
+    // Track conversion-relevant clicks (consultation CTA, Calendly, mailto, Sunny CoWork nav, etc.)
+    initConversionTracking();
 
     // Initialize navigation
     initNavigation();

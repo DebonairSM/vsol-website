@@ -1,0 +1,48 @@
+<svg width="1200" height="630" viewBox="0 0 1200 630" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#003a8c"/>
+      <stop offset="100%" stop-color="#096dd9"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="85%" cy="20%" r="60%">
+      <stop offset="0%" stop-color="#40a9ff" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#40a9ff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <!-- Decorative network / delivery nodes, right side -->
+  <g stroke="#ffffff" stroke-opacity="0.18" stroke-width="2">
+    <line x1="860" y1="120" x2="1020" y2="200"/>
+    <line x1="1020" y1="200" x2="960" y2="360"/>
+    <line x1="960" y1="360" x2="1110" y2="420"/>
+    <line x1="860" y1="120" x2="1000" y2="60"/>
+    <line x1="1020" y1="200" x2="1140" y2="150"/>
+    <line x1="960" y1="360" x2="820" y2="440"/>
+  </g>
+  <g fill="#FAB909">
+    <circle cx="860" cy="120" r="7"/>
+    <circle cx="1000" cy="60" r="5" fill="#ffffff" fill-opacity="0.6"/>
+    <circle cx="1140" cy="150" r="5" fill="#ffffff" fill-opacity="0.6"/>
+    <circle cx="1020" cy="200" r="7"/>
+    <circle cx="960" cy="360" r="7"/>
+    <circle cx="1110" cy="420" r="5" fill="#ffffff" fill-opacity="0.6"/>
+    <circle cx="820" cy="440" r="5" fill="#ffffff" fill-opacity="0.6"/>
+  </g>
+
+  <!-- Eyebrow -->
+  <text x="80" y="210" font-family="Arial, Helvetica, sans-serif" font-size="24" font-weight="700" letter-spacing="2" fill="#FAB909">NEARSHORE SOFTWARE TEAMS</text>
+
+  <!-- Title -->
+  <text x="78" y="300" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="800" fill="#ffffff">Senior Nearshore Engineers.</text>
+  <text x="78" y="374" font-family="Arial, Helvetica, sans-serif" font-size="68" font-weight="800" fill="#ffffff">AI-Enabled Delivery.</text>
+
+  <!-- Subtitle -->
+  <text x="80" y="440" font-family="Arial, Helvetica, sans-serif" font-size="28" fill="#e6f7ff">Cut delivery costs 30-50% without cutting senior talent.</text>
+
+  <!-- Footer brand row -->
+  <text x="80" y="560" font-family="Arial, Helvetica, sans-serif" font-size="32" font-weight="800" fill="#ffffff">VSol Software</text>
+  <text x="80" y="592" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#bae7ff">vsol.software</text>
+</svg>

@@ -102,7 +102,12 @@ export function clearConsent(): void {
 /**
  * Load Google Analytics if consent is given
  */
-export function loadGoogleAnalytics(measurementId: string): void {
+export function loadGoogleAnalytics(measurementId: string | undefined): void {
+  if (!measurementId || measurementId === 'G-XXXXXXXXXX') {
+    console.warn('Google Analytics not loaded: VITE_GA_MEASUREMENT_ID is not configured');
+    return;
+  }
+
   if (!hasConsentForAll()) {
     console.log('Google Analytics not loaded: consent not given');
     return;
