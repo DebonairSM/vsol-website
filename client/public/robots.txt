@@ -5,7 +5,7 @@ Allow: /
 Disallow: /secret-leads-viewer.html
 
 # Sitemap location
-Sitemap: https://vsol.software/sitemap.xml
+Sitemap: https://www.vsol.software/sitemap.xml
 
 # Crawl-delay (optional, helps prevent server overload)
 Crawl-delay: 1
